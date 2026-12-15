@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-air-ffp-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiAirFfp",
+  "ontologySha256": "053e3224c08b992d9eb5b6f87b23f8fb9f7b92f7fa7fa7b03a5a2e1c75b5f161",
+  "ontologyMetadataSha256": "41aef2d504b3c4ba6156264eef61b262eddb56db6a4d693f63cf5411caf9dc4d",
+  "sdkTreeSha256": "7da1c7721d2766995c1a71e36f9915b2d76c5e3c57107c7fc138dfca97e01495",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "607c3fb93f7aa6ecdc57112000e5fd7640552912d11df902e8bb16bea2cb5402"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d1ce85516070aab10fa2d4ce0536c53b0eed2cdb71afc81df6a2d9cbfaf71bdd"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c3f754aaee36d2790193576e7bbef832aa58b02b8420bf8b7112e1f31ecbb3db"
+    },
+    {
+      "path": "sdk/ontology/actions/accrueMilesToMember.ts",
+      "sha256": "c3433a03876b3dbae50c7dfd8817126348c287ad042d064b11886f549c8a224a"
+    },
+    {
+      "path": "sdk/ontology/actions/executeMilesTransfer.ts",
+      "sha256": "2dd25469072d858a1fd718d7b8068e644f5b92c9d1b5135d08d4783b7bcc9d98"
+    },
+    {
+      "path": "sdk/ontology/actions/processRewardRedemption.ts",
+      "sha256": "888536d80aed9f288eb9d8e30206e12dcc76aaf953dfa33da8fbcd6dfd78fe1e"
+    },
+    {
+      "path": "sdk/ontology/actions/recordFarePurchase.ts",
+      "sha256": "a4b5a434f356aad882bb92352bec7180bff2adf58d41e01a95c95a505c8f4f92"
+    },
+    {
+      "path": "sdk/ontology/actions/registerNewMember.ts",
+      "sha256": "1602a9209fe2696c71ebecff4fd2f207e47c011c4de984cf0e55e751bbd46c13"
+    },
+    {
+      "path": "sdk/ontology/actions/updateTierQualification.ts",
+      "sha256": "60be56f799f9280865107cc7962d13b0eb2ed08373319c122a47cd8240f5c10e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "9c55254d7b388b3e79cdf810e5159029bb7eab8f145ba881e2328e3dbec4c592"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a37426e3a671502751e1ea130ef2db20e60e5d4d17791f277dd81d8a8bd7ea09"
+    },
+    {
+      "path": "sdk/ontology/objects/MemberEnrollment.ts",
+      "sha256": "40e87a05688c5b2a4a49c93ea1d8dfe93d55ff55f55d5b0f84129480232dd1b1"
+    },
+    {
+      "path": "sdk/ontology/objects/MilesAccrual.ts",
+      "sha256": "c2eb9f3c60766f0a72ac62c1f952470c3c98744adf7f25baba655b500cc30346"
+    },
+    {
+      "path": "sdk/ontology/objects/MilesTransfer.ts",
+      "sha256": "d8d26d8c3d5cd7d699aa058058b57fc59522a218f9c2cc49afdb2c8e6b846c8f"
+    },
+    {
+      "path": "sdk/ontology/objects/PurchaseProcessing.ts",
+      "sha256": "b70ad17e7d21c345c15a87e6cbc86a8639ebb178b8de176cbca8d9e99b61297e"
+    },
+    {
+      "path": "sdk/ontology/objects/RewardRedemption.ts",
+      "sha256": "db57ee7be825feab94d3d1d36f2f5e25b4dd6522c02e11ae0e3ef0f7df6e51c7"
+    },
+    {
+      "path": "sdk/ontology/objects/TierStatus.ts",
+      "sha256": "9a3d9669c1fe05ddddea8ec658d12f648d4278d8216cc93032b4175b6820200f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
