@@ -17,31 +17,33 @@ import type {
 
 export namespace RewardRedemption {
   export type PropertyKeys =
-    | 'confirmationCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'memberNumber'
+    | 'isConfirmed'
+    | 'memberEntityId'
     | 'milesSpent'
+    | 'ontologyVerificationState'
     | 'redemptionDate'
-    | 'redemptionStatus'
+    | 'repositoryAnchorId'
     | 'rewardType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly enrollmentRecord: $SingleLinkAccessor<MemberEnrollment>;
+    readonly memberRecord: $SingleLinkAccessor<MemberEnrollment>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfirmationCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confirmationCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +77,15 @@ export namespace RewardRedemption {
     /**
      *   property status: active
      *
-     *   display name: 'MemberNumber'
+     *   display name: 'IsConfirmed'
      */
-    readonly memberNumber: $PropType['string'] | undefined;
+    readonly isConfirmed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MemberEntityId'
+     */
+    readonly memberEntityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,15 +95,21 @@ export namespace RewardRedemption {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RedemptionDate'
      */
     readonly redemptionDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RedemptionStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly redemptionStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface RewardRedemption extends $ObjectTypeDefinition {
     strictProps: RewardRedemption.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RewardRedemption';
-    description: 'A record of a member redeeming miles for a reward such as a free flight, upgrade, or partner benefit.';
+    description: 'A record of a member redeeming miles for a reward such as a free flight or upgrade.';
     displayName: 'Reward Redemption';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface RewardRedemption extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enrollmentRecord: $ObjectMetadata.Link<MemberEnrollment, false>;
+      memberRecord: $ObjectMetadata.Link<MemberEnrollment, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +182,9 @@ export interface RewardRedemption extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConfirmationCode'
+       *   display name: 'CanonicalTargetId'
        */
-      confirmationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +218,15 @@ export interface RewardRedemption extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MemberNumber'
+       *   display name: 'IsConfirmed'
        */
-      memberNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MemberEntityId'
+       */
+      memberEntityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,15 +236,21 @@ export interface RewardRedemption extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RedemptionDate'
        */
       redemptionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RedemptionStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      redemptionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

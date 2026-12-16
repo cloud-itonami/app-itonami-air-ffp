@@ -17,37 +17,40 @@ import type {
 
 export namespace TierStatus {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentTier'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isUpgradeEligible'
-    | 'memberNumber'
-    | 'nextTierUpgrade'
+    | 'isDowngradePending'
+    | 'memberEntityId'
+    | 'ontologyVerificationState'
+    | 'qualifyingFlights'
     | 'qualifyingMiles'
-    | 'tierExpirationDate'
+    | 'repositoryAnchorId'
+    | 'tierYearEnd'
+    | 'tierYearStart'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly enrollmentRecord: $SingleLinkAccessor<MemberEnrollment>;
+    readonly memberRecord: $SingleLinkAccessor<MemberEnrollment>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CurrentTier'
+     *   display name: 'CreatedAt'
      */
-    readonly currentTier: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +78,27 @@ export namespace TierStatus {
     /**
      *   property status: active
      *
-     *   display name: 'IsUpgradeEligible'
+     *   display name: 'IsDowngradePending'
      */
-    readonly isUpgradeEligible: $PropType['boolean'] | undefined;
+    readonly isDowngradePending: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberNumber'
+     *   display name: 'MemberEntityId'
      */
-    readonly memberNumber: $PropType['string'] | undefined;
+    readonly memberEntityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NextTierUpgrade'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nextTierUpgrade: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'QualifyingFlights'
+     */
+    readonly qualifyingFlights: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +108,21 @@ export namespace TierStatus {
     /**
      *   property status: active
      *
-     *   display name: 'TierExpirationDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly tierExpirationDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TierYearEnd'
+     */
+    readonly tierYearEnd: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TierYearStart'
+     */
+    readonly tierYearStart: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface TierStatus extends $ObjectTypeDefinition {
     strictProps: TierStatus.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TierStatus';
-    description: 'Current loyalty tier status for a member, including qualification metrics and expiration tracking.';
+    description: "A snapshot of a member's tier qualification progress and benefits.";
     displayName: 'Tier Status';
     icon: {
       type: 'blueprint';
@@ -153,13 +174,13 @@ export interface TierStatus extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enrollmentRecord: $ObjectMetadata.Link<MemberEnrollment, false>;
+      memberRecord: $ObjectMetadata.Link<MemberEnrollment, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +189,15 @@ export interface TierStatus extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CurrentTier'
+       *   display name: 'CreatedAt'
        */
-      currentTier: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,21 +225,27 @@ export interface TierStatus extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsUpgradeEligible'
+       *   display name: 'IsDowngradePending'
        */
-      isUpgradeEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDowngradePending: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberNumber'
+       *   display name: 'MemberEntityId'
        */
-      memberNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      memberEntityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NextTierUpgrade'
+       *   display name: 'OntologyVerificationState'
        */
-      nextTierUpgrade: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'QualifyingFlights'
+       */
+      qualifyingFlights: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +255,21 @@ export interface TierStatus extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TierExpirationDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      tierExpirationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TierYearEnd'
+       */
+      tierYearEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TierYearStart'
+       */
+      tierYearStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

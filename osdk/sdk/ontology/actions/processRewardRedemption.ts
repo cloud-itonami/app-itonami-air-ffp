@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace processRewardRedemption {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    confirmationCode: {
-      displayName: 'ConfirmationCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -47,8 +47,14 @@ export namespace processRewardRedemption {
       nullable: false;
       type: 'string';
     };
-    memberNumber: {
-      displayName: 'MemberNumber';
+    isConfirmed: {
+      displayName: 'IsConfirmed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    memberEntityId: {
+      displayName: 'MemberEntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,14 +65,20 @@ export namespace processRewardRedemption {
       nullable: false;
       type: 'integer';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     redemptionDate: {
       displayName: 'RedemptionDate';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    redemptionStatus: {
-      displayName: 'RedemptionStatus';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -74,7 +86,7 @@ export namespace processRewardRedemption {
     rewardType: {
       displayName: 'RewardType';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,10 +104,10 @@ export namespace processRewardRedemption {
   };
 
   /**
-   * Deducts miles from a member's balance and processes a reward redemption request.
+   * Deducts miles from a member's balance and confirms a reward redemption.
    */
   export interface Params {
-    readonly confirmationCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,15 +119,19 @@ export namespace processRewardRedemption {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly memberNumber: ActionParam.PrimitiveType<'string'>;
+    readonly isConfirmed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly memberEntityId: ActionParam.PrimitiveType<'string'>;
 
     readonly milesSpent: ActionParam.PrimitiveType<'integer'>;
 
-    readonly redemptionDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly redemptionStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly redemptionDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly rewardType?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly rewardType: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace processRewardRedemption {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Deducts miles from a member's balance and processes a reward redemption request.
+     * Deducts miles from a member's balance and confirms a reward redemption.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: processRewardRedemption.Params,
@@ -140,30 +156,32 @@ export namespace processRewardRedemption {
 }
 
 /**
- * Deducts miles from a member's balance and processes a reward redemption request.
+ * Deducts miles from a member's balance and confirms a reward redemption.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [confirmationCode]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} memberNumber
+ * @param {ActionParam.PrimitiveType<"boolean">} [isConfirmed]
+ * @param {ActionParam.PrimitiveType<"string">} memberEntityId
  * @param {ActionParam.PrimitiveType<"integer">} milesSpent
- * @param {ActionParam.PrimitiveType<"timestamp">} redemptionDate
- * @param {ActionParam.PrimitiveType<"string">} [redemptionStatus]
- * @param {ActionParam.PrimitiveType<"string">} [rewardType]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [redemptionDate]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} rewardType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface processRewardRedemption extends ActionDefinition<processRewardRedemption.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'processRewardRedemption';
-    description: "Deducts miles from a member's balance and processes a reward redemption request.";
+    description: "Deducts miles from a member's balance and confirms a reward redemption.";
     displayName: 'Process Reward Redemption';
     modifiedEntities: {
       RewardRedemption: {

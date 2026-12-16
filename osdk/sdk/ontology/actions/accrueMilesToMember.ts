@@ -14,11 +14,11 @@ export namespace accrueMilesToMember {
     accrualDate: {
       displayName: 'AccrualDate';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    accrualType: {
-      displayName: 'AccrualType';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -50,7 +50,7 @@ export namespace accrueMilesToMember {
     flightNumber: {
       displayName: 'FlightNumber';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     governanceStatus: {
@@ -59,22 +59,40 @@ export namespace accrueMilesToMember {
       nullable: false;
       type: 'string';
     };
-    memberNumber: {
-      displayName: 'MemberNumber';
+    memberEntityId: {
+      displayName: 'MemberEntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    milesAmount: {
-      displayName: 'MilesAmount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    routeCode: {
-      displayName: 'RouteCode';
+    milesEarned: {
+      displayName: 'MilesEarned';
       multiplicity: false;
       nullable: true;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    routeDestination: {
+      displayName: 'RouteDestination';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    routeOrigin: {
+      displayName: 'RouteOrigin';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,12 +110,12 @@ export namespace accrueMilesToMember {
   };
 
   /**
-   * Records a miles accrual transaction for a member based on flight or partner activity.
+   * Records a miles accrual event linked to a member's flight activity.
    */
   export interface Params {
-    readonly accrualDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly accrualDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly accrualType?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,15 +125,21 @@ export namespace accrueMilesToMember {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly flightNumber?: ActionParam.PrimitiveType<'string'> | null;
+    readonly flightNumber: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly memberNumber: ActionParam.PrimitiveType<'string'>;
+    readonly memberEntityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly milesAmount: ActionParam.PrimitiveType<'integer'>;
+    readonly milesEarned?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly routeCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly routeDestination?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly routeOrigin: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace accrueMilesToMember {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a miles accrual transaction for a member based on flight or partner activity.
+     * Records a miles accrual event linked to a member's flight activity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: accrueMilesToMember.Params,
@@ -140,30 +164,33 @@ export namespace accrueMilesToMember {
 }
 
 /**
- * Records a miles accrual transaction for a member based on flight or partner activity.
+ * Records a miles accrual event linked to a member's flight activity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} accrualDate
- * @param {ActionParam.PrimitiveType<"string">} [accrualType]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [accrualDate]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [flightNumber]
+ * @param {ActionParam.PrimitiveType<"string">} flightNumber
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} memberNumber
- * @param {ActionParam.PrimitiveType<"integer">} milesAmount
- * @param {ActionParam.PrimitiveType<"string">} [routeCode]
+ * @param {ActionParam.PrimitiveType<"string">} memberEntityId
+ * @param {ActionParam.PrimitiveType<"integer">} [milesEarned]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [routeDestination]
+ * @param {ActionParam.PrimitiveType<"string">} routeOrigin
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface accrueMilesToMember extends ActionDefinition<accrueMilesToMember.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'accrueMilesToMember';
-    description: 'Records a miles accrual transaction for a member based on flight or partner activity.';
+    description: "Records a miles accrual event linked to a member's flight activity.";
     displayName: 'Accrue Miles to Member';
     modifiedEntities: {
       MilesAccrual: {

@@ -2,7 +2,7 @@
   "actionTypes": {
     "accrue-miles-to-member": {
       "apiName": "accrue-miles-to-member",
-      "description": "Records a miles accrual transaction for a member based on flight or partner activity.",
+      "description": "Records a miles accrual event linked to a member's flight activity.",
       "displayName": "Accrue Miles to Member",
       "operations": [
         {
@@ -17,15 +17,15 @@
           },
           "description": "",
           "displayName": "AccrualDate",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "accrualType": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AccrualType",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -89,7 +89,7 @@
           },
           "description": "",
           "displayName": "FlightNumber",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -127,31 +127,58 @@
             }
           }
         },
-        "memberNumber": {
+        "memberEntityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MemberNumber",
+          "displayName": "MemberEntityId",
           "required": true,
           "typeClasses": []
         },
-        "milesAmount": {
+        "milesEarned": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "MilesAmount",
-          "required": true,
+          "displayName": "MilesEarned",
+          "required": false,
           "typeClasses": []
         },
-        "routeCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RouteCode",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "routeDestination": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RouteDestination",
+          "required": false,
+          "typeClasses": []
+        },
+        "routeOrigin": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RouteOrigin",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -178,7 +205,7 @@
     },
     "execute-miles-transfer": {
       "apiName": "execute-miles-transfer",
-      "description": "Initiates or completes a miles transfer between members or to a partner program.",
+      "description": "Transfers miles between two member accounts or to an external partner program.",
       "displayName": "Execute Miles Transfer",
       "operations": [
         {
@@ -187,6 +214,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -276,39 +312,57 @@
             }
           }
         },
-        "isCompleted": {
+        "isReversible": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCompleted",
+          "displayName": "IsReversible",
           "required": false,
           "typeClasses": []
         },
-        "milesAmount": {
+        "milesTransferred": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "MilesAmount",
+          "displayName": "MilesTransferred",
           "required": true,
           "typeClasses": []
         },
-        "sourceMemberNumber": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceMemberNumber",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "targetMemberNumber": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetMemberNumber",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceMemberEntityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceMemberEntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetMemberEntityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetMemberEntityId",
           "required": true,
           "typeClasses": []
         },
@@ -318,15 +372,6 @@
           },
           "description": "",
           "displayName": "TransferDate",
-          "required": false,
-          "typeClasses": []
-        },
-        "transferFee": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "TransferFee",
           "required": false,
           "typeClasses": []
         },
@@ -354,7 +399,7 @@
     },
     "process-reward-redemption": {
       "apiName": "process-reward-redemption",
-      "description": "Deducts miles from a member's balance and processes a reward redemption request.",
+      "description": "Deducts miles from a member's balance and confirms a reward redemption.",
       "displayName": "Process Reward Redemption",
       "operations": [
         {
@@ -363,12 +408,12 @@
         }
       ],
       "parameters": {
-        "confirmationCode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ConfirmationCode",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -461,12 +506,21 @@
             }
           }
         },
-        "memberNumber": {
+        "isConfirmed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsConfirmed",
+          "required": false,
+          "typeClasses": []
+        },
+        "memberEntityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MemberNumber",
+          "displayName": "MemberEntityId",
           "required": true,
           "typeClasses": []
         },
@@ -479,21 +533,30 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "redemptionDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "RedemptionDate",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "redemptionStatus": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RedemptionStatus",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +566,7 @@
           },
           "description": "",
           "displayName": "RewardType",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -539,12 +602,12 @@
         }
       ],
       "parameters": {
-        "bookingReference": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BookingReference",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -554,6 +617,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "currencyCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CurrencyCode",
           "required": true,
           "typeClasses": []
         },
@@ -655,21 +727,21 @@
           "required": false,
           "typeClasses": []
         },
-        "memberNumber": {
+        "memberEntityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MemberNumber",
+          "displayName": "MemberEntityId",
           "required": true,
           "typeClasses": []
         },
-        "paymentMethod": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PaymentMethod",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -679,7 +751,16 @@
           },
           "description": "",
           "displayName": "PurchaseDate",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -706,7 +787,7 @@
     },
     "register-new-member": {
       "apiName": "register-new-member",
-      "description": "Creates a new frequent flyer program member enrollment record and assigns an initial tier.",
+      "description": "Creates a new frequent flyer member enrollment record with initial tier set to Bronze.",
       "displayName": "Register New Member",
       "operations": [
         {
@@ -715,6 +796,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -722,6 +812,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "currentTier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CurrentTier",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -739,15 +838,6 @@
           },
           "description": "",
           "displayName": "EnrollmentDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "enrollmentSource": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EnrollmentSource",
           "required": false,
           "typeClasses": []
         },
@@ -787,6 +877,24 @@
             }
           }
         },
+        "familyName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FamilyName",
+          "required": true,
+          "typeClasses": []
+        },
+        "givenName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GivenName",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -822,21 +930,12 @@
             }
           }
         },
-        "initialTier": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InitialTier",
-          "required": true,
-          "typeClasses": []
-        },
-        "isActive": {
+        "isEligibleForUpgrade": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsEligibleForUpgrade",
           "required": false,
           "typeClasses": []
         },
@@ -847,6 +946,24 @@
           "description": "",
           "displayName": "MemberNumber",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -873,7 +990,7 @@
     },
     "update-tier-qualification": {
       "apiName": "update-tier-qualification",
-      "description": "Recalculates a member's tier qualification metrics and updates upgrade eligibility.",
+      "description": "Recalculates a member's tier qualification based on accumulated miles and flights.",
       "displayName": "Update Tier Qualification",
       "operations": [
         {
@@ -882,21 +999,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "currentTier": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CurrentTier",
           "required": true,
           "typeClasses": []
         },
@@ -980,31 +1097,40 @@
             }
           }
         },
-        "isUpgradeEligible": {
+        "isDowngradePending": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsUpgradeEligible",
+          "displayName": "IsDowngradePending",
           "required": false,
           "typeClasses": []
         },
-        "memberNumber": {
+        "memberEntityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MemberNumber",
+          "displayName": "MemberEntityId",
           "required": true,
           "typeClasses": []
         },
-        "nextTierUpgrade": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NextTierUpgrade",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "qualifyingFlights": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "QualifyingFlights",
+          "required": true,
           "typeClasses": []
         },
         "qualifyingMiles": {
@@ -1016,12 +1142,30 @@
           "required": true,
           "typeClasses": []
         },
-        "tierExpirationDate": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "tierYearEnd": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "TierExpirationDate",
+          "displayName": "TierYearEnd",
+          "required": false,
+          "typeClasses": []
+        },
+        "tierYearStart": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "TierYearStart",
           "required": false,
           "typeClasses": []
         },
@@ -1050,117 +1194,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-air-ffp under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "MemberEnrollment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1169,35 +1305,61 @@
       },
       "linkTypes": [
         {
-          "apiName": "tierStatuses",
+          "apiName": "accrualRecords",
           "cardinality": "MANY",
-          "displayName": "tierStatuses",
+          "displayName": "accrualRecords",
+          "linkTypeRid": "ri.MemberEnrollment.member-has-accruals.MilesAccrual",
+          "objectTypeApiName": "MilesAccrual",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "tierStatusRecords",
+          "cardinality": "MANY",
+          "displayName": "tierStatusRecords",
           "linkTypeRid": "ri.MemberEnrollment.member-has-tier-status.TierStatus",
           "objectTypeApiName": "TierStatus",
           "status": "ACTIVE"
         },
         {
-          "apiName": "milesAccruals",
+          "apiName": "redemptionRecords",
           "cardinality": "MANY",
-          "displayName": "milesAccruals",
-          "linkTypeRid": "ri.MemberEnrollment.member-has-miles-accruals.MilesAccrual",
-          "objectTypeApiName": "MilesAccrual",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "rewardRedemptions",
-          "cardinality": "MANY",
-          "displayName": "rewardRedemptions",
+          "displayName": "redemptionRecords",
           "linkTypeRid": "ri.MemberEnrollment.member-has-redemptions.RewardRedemption",
           "objectTypeApiName": "RewardRedemption",
           "status": "ACTIVE"
         },
         {
-          "apiName": "milesTransfers",
+          "apiName": "transferRecords",
           "cardinality": "MANY",
-          "displayName": "milesTransfers",
-          "linkTypeRid": "ri.MemberEnrollment.member-initiates-transfer.MilesTransfer",
+          "displayName": "transferRecords",
+          "linkTypeRid": "ri.MemberEnrollment.member-has-transfers.MilesTransfer",
           "objectTypeApiName": "MilesTransfer",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "purchaseRecords",
+          "cardinality": "MANY",
+          "displayName": "purchaseRecords",
+          "linkTypeRid": "ri.MemberEnrollment.member-has-purchases.PurchaseProcessing",
+          "objectTypeApiName": "PurchaseProcessing",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.air-ffp-frequent-flyer-to-repository-anchor.MemberEnrollment",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.air-ffp-frequent-flyer-to-canonical-parent.MemberEnrollment",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1205,7 +1367,7 @@
         "aliases": [],
         "apiName": "MemberEnrollment",
         "datasources": [],
-        "description": "A record of a new frequent flyer program member registration, including personal details and initial tier assignment.",
+        "description": "A registered frequent flyer program member record with tier and personal details.",
         "displayName": "Member Enrollment",
         "icon": {
           "color": "#2D72D2",
@@ -1215,12 +1377,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MemberEnrollment.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.MemberEnrollment.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "currentTier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CurrentTier",
+            "rid": "ri.MemberEnrollment.currentTier",
             "status": {
               "type": "active"
             },
@@ -1251,18 +1437,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "enrollmentSource": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EnrollmentSource",
-            "rid": "ri.MemberEnrollment.enrollmentSource",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "entityId": {
             "dataType": {
               "type": "string"
@@ -1287,6 +1461,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "familyName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FamilyName",
+            "rid": "ri.MemberEnrollment.familyName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "givenName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GivenName",
+            "rid": "ri.MemberEnrollment.givenName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1299,24 +1497,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "initialTier": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "InitialTier",
-            "rid": "ri.MemberEnrollment.initialTier",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isActive": {
+          "isEligibleForUpgrade": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.MemberEnrollment.isActive",
+            "displayName": "IsEligibleForUpgrade",
+            "rid": "ri.MemberEnrollment.isEligibleForUpgrade",
             "status": {
               "type": "active"
             },
@@ -1329,6 +1515,30 @@
             },
             "displayName": "MemberNumber",
             "rid": "ri.MemberEnrollment.memberNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MemberEnrollment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MemberEnrollment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1369,7 +1579,7 @@
     "MilesAccrual": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1378,21 +1588,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "enrollmentRecord",
+          "apiName": "memberRecord",
           "cardinality": "ONE",
-          "displayName": "enrollmentRecord",
+          "displayName": "memberRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MemberEnrollment.member-has-miles-accruals.MilesAccrual",
+          "linkTypeRid": "ri.MemberEnrollment.member-has-accruals.MilesAccrual",
           "objectTypeApiName": "MemberEnrollment",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "purchaseRecord",
-          "cardinality": "ONE",
-          "displayName": "purchaseRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PurchaseProcessing.purchase-triggers-accrual.MilesAccrual",
-          "objectTypeApiName": "PurchaseProcessing",
           "status": "ACTIVE"
         }
       ],
@@ -1400,7 +1601,7 @@
         "aliases": [],
         "apiName": "MilesAccrual",
         "datasources": [],
-        "description": "A record of miles earned by a member through flights, partner activity, or promotional events.",
+        "description": "A record of miles earned by a member from a qualifying flight or partner activity.",
         "displayName": "Miles Accrual",
         "icon": {
           "color": "#2D72D2",
@@ -1422,12 +1623,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "accrualType": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AccrualType",
-            "rid": "ri.MilesAccrual.accrualType",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MilesAccrual.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1506,36 +1707,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "memberNumber": {
+          "memberEntityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MemberNumber",
-            "rid": "ri.MilesAccrual.memberNumber",
+            "displayName": "MemberEntityId",
+            "rid": "ri.MilesAccrual.memberEntityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "milesAmount": {
+          "milesEarned": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "MilesAmount",
-            "rid": "ri.MilesAccrual.milesAmount",
+            "displayName": "MilesEarned",
+            "rid": "ri.MilesAccrual.milesEarned",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routeCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RouteCode",
-            "rid": "ri.MilesAccrual.routeCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MilesAccrual.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MilesAccrual.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routeDestination": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RouteDestination",
+            "rid": "ri.MilesAccrual.routeDestination",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routeOrigin": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RouteOrigin",
+            "rid": "ri.MilesAccrual.routeOrigin",
             "status": {
               "type": "active"
             },
@@ -1576,7 +1813,7 @@
     "MilesTransfer": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1585,11 +1822,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "enrollmentRecord",
+          "apiName": "memberRecord",
           "cardinality": "ONE",
-          "displayName": "enrollmentRecord",
+          "displayName": "memberRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MemberEnrollment.member-initiates-transfer.MilesTransfer",
+          "linkTypeRid": "ri.MemberEnrollment.member-has-transfers.MilesTransfer",
           "objectTypeApiName": "MemberEnrollment",
           "status": "ACTIVE"
         }
@@ -1598,7 +1835,7 @@
         "aliases": [],
         "apiName": "MilesTransfer",
         "datasources": [],
-        "description": "A record of miles transferred between members or to partner programs.",
+        "description": "A record of miles transferred between member accounts or to a partner program.",
         "displayName": "Miles Transfer",
         "icon": {
           "color": "#2D72D2",
@@ -1608,6 +1845,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MilesTransfer.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1668,48 +1917,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCompleted": {
+          "isReversible": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCompleted",
-            "rid": "ri.MilesTransfer.isCompleted",
+            "displayName": "IsReversible",
+            "rid": "ri.MilesTransfer.isReversible",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "milesAmount": {
+          "milesTransferred": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "MilesAmount",
-            "rid": "ri.MilesTransfer.milesAmount",
+            "displayName": "MilesTransferred",
+            "rid": "ri.MilesTransfer.milesTransferred",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceMemberNumber": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceMemberNumber",
-            "rid": "ri.MilesTransfer.sourceMemberNumber",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MilesTransfer.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetMemberNumber": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetMemberNumber",
-            "rid": "ri.MilesTransfer.targetMemberNumber",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MilesTransfer.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceMemberEntityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceMemberEntityId",
+            "rid": "ri.MilesTransfer.sourceMemberEntityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetMemberEntityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetMemberEntityId",
+            "rid": "ri.MilesTransfer.targetMemberEntityId",
             "status": {
               "type": "active"
             },
@@ -1722,18 +1995,6 @@
             },
             "displayName": "TransferDate",
             "rid": "ri.MilesTransfer.transferDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "transferFee": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "TransferFee",
-            "rid": "ri.MilesTransfer.transferFee",
             "status": {
               "type": "active"
             },
@@ -1774,7 +2035,7 @@
     "PurchaseProcessing": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1783,11 +2044,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "milesAccruals",
-          "cardinality": "MANY",
-          "displayName": "milesAccruals",
-          "linkTypeRid": "ri.PurchaseProcessing.purchase-triggers-accrual.MilesAccrual",
-          "objectTypeApiName": "MilesAccrual",
+          "apiName": "memberRecord",
+          "cardinality": "ONE",
+          "displayName": "memberRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MemberEnrollment.member-has-purchases.PurchaseProcessing",
+          "objectTypeApiName": "MemberEnrollment",
           "status": "ACTIVE"
         }
       ],
@@ -1805,12 +2067,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "bookingReference": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BookingReference",
-            "rid": "ri.PurchaseProcessing.bookingReference",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PurchaseProcessing.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1823,6 +2085,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.PurchaseProcessing.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "currencyCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CurrencyCode",
+            "rid": "ri.PurchaseProcessing.currencyCode",
             "status": {
               "type": "active"
             },
@@ -1901,24 +2175,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "memberNumber": {
+          "memberEntityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MemberNumber",
-            "rid": "ri.PurchaseProcessing.memberNumber",
+            "displayName": "MemberEntityId",
+            "rid": "ri.PurchaseProcessing.memberEntityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "paymentMethod": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PaymentMethod",
-            "rid": "ri.PurchaseProcessing.paymentMethod",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PurchaseProcessing.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1931,6 +2205,18 @@
             },
             "displayName": "PurchaseDate",
             "rid": "ri.PurchaseProcessing.purchaseDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PurchaseProcessing.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1971,7 +2257,7 @@
     "RewardRedemption": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1980,9 +2266,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "enrollmentRecord",
+          "apiName": "memberRecord",
           "cardinality": "ONE",
-          "displayName": "enrollmentRecord",
+          "displayName": "memberRecord",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.MemberEnrollment.member-has-redemptions.RewardRedemption",
           "objectTypeApiName": "MemberEnrollment",
@@ -1993,7 +2279,7 @@
         "aliases": [],
         "apiName": "RewardRedemption",
         "datasources": [],
-        "description": "A record of a member redeeming miles for a reward such as a free flight, upgrade, or partner benefit.",
+        "description": "A record of a member redeeming miles for a reward such as a free flight or upgrade.",
         "displayName": "Reward Redemption",
         "icon": {
           "color": "#2D72D2",
@@ -2003,12 +2289,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "confirmationCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConfirmationCode",
-            "rid": "ri.RewardRedemption.confirmationCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RewardRedemption.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2075,12 +2361,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "memberNumber": {
+          "isConfirmed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsConfirmed",
+            "rid": "ri.RewardRedemption.isConfirmed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "memberEntityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MemberNumber",
-            "rid": "ri.RewardRedemption.memberNumber",
+            "displayName": "MemberEntityId",
+            "rid": "ri.RewardRedemption.memberEntityId",
             "status": {
               "type": "active"
             },
@@ -2099,6 +2397,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RewardRedemption.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "redemptionDate": {
             "dataType": {
               "type": "timestamp"
@@ -2111,12 +2421,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "redemptionStatus": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RedemptionStatus",
-            "rid": "ri.RewardRedemption.redemptionStatus",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RewardRedemption.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2169,7 +2479,7 @@
     "TierStatus": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2178,9 +2488,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "enrollmentRecord",
+          "apiName": "memberRecord",
           "cardinality": "ONE",
-          "displayName": "enrollmentRecord",
+          "displayName": "memberRecord",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.MemberEnrollment.member-has-tier-status.TierStatus",
           "objectTypeApiName": "MemberEnrollment",
@@ -2191,7 +2501,7 @@
         "aliases": [],
         "apiName": "TierStatus",
         "datasources": [],
-        "description": "Current loyalty tier status for a member, including qualification metrics and expiration tracking.",
+        "description": "A snapshot of a member's tier qualification progress and benefits.",
         "displayName": "Tier Status",
         "icon": {
           "color": "#2D72D2",
@@ -2201,24 +2511,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.TierStatus.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TierStatus.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currentTier": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "CurrentTier",
-            "rid": "ri.TierStatus.currentTier",
+            "displayName": "CreatedAt",
+            "rid": "ri.TierStatus.createdAt",
             "status": {
               "type": "active"
             },
@@ -2273,36 +2583,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isUpgradeEligible": {
+          "isDowngradePending": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsUpgradeEligible",
-            "rid": "ri.TierStatus.isUpgradeEligible",
+            "displayName": "IsDowngradePending",
+            "rid": "ri.TierStatus.isDowngradePending",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "memberNumber": {
+          "memberEntityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MemberNumber",
-            "rid": "ri.TierStatus.memberNumber",
+            "displayName": "MemberEntityId",
+            "rid": "ri.TierStatus.memberEntityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nextTierUpgrade": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NextTierUpgrade",
-            "rid": "ri.TierStatus.nextTierUpgrade",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TierStatus.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "qualifyingFlights": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "QualifyingFlights",
+            "rid": "ri.TierStatus.qualifyingFlights",
             "status": {
               "type": "active"
             },
@@ -2321,12 +2643,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tierExpirationDate": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TierStatus.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tierYearEnd": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "TierExpirationDate",
-            "rid": "ri.TierStatus.tierExpirationDate",
+            "displayName": "TierYearEnd",
+            "rid": "ri.TierStatus.tierYearEnd",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tierYearStart": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "TierYearStart",
+            "rid": "ri.TierStatus.tierYearStart",
             "status": {
               "type": "active"
             },
@@ -2363,54 +2709,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "airFfpFrequentFlyerGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "airFfpFrequentFlyerGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.air-ffp-frequent-flyer-to-repository-anchor.MemberEnrollment",
+          "objectTypeApiName": "MemberEnrollment",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "airFfpFrequentFlyerDomainItems",
+          "cardinality": "MANY",
+          "displayName": "airFfpFrequentFlyerDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.air-ffp-frequent-flyer-to-canonical-parent.MemberEnrollment",
+          "objectTypeApiName": "MemberEnrollment",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAirFfp",
-    "description": "Ontology for an airline frequent flyer program appview covering member enrollment, miles accrual, tier management, and reward redemption via XRPC relay to AgentGateway.",
-    "displayName": "Air FFP Frequent Flyer Program",
+    "description": "Ontology for an airline frequent flyer program covering member enrollment, miles accrual, tier qualification, reward redemption, and miles transfer operations.",
+    "displayName": "Air FFP Frequent Flyer Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-air-ffp-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

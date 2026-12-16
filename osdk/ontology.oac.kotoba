@@ -6,66 +6,74 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-air-ffp")
   (:iri-base "https://itonami.cloud/ns/air-ffp-frequent-flyer#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :air-ffp-frequent-flyer/MemberEnrollment
     (:extends [:kotoba/Resource])
-    (:implements [:air-ffp-frequent-flyer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-ffp-frequent-flyer/entityId)
-    (:required [:air-ffp-frequent-flyer/entityId :air-ffp-frequent-flyer/memberNumber :air-ffp-frequent-flyer/enrollmentDate :air-ffp-frequent-flyer/initialTier :air-ffp-frequent-flyer/enrollmentSource :air-ffp-frequent-flyer/isActive])
-    (:invariant "A member enrollment must have a unique memberNumber and cannot be created if an active enrollment already exists for the same personal ident")
-    (:meaning "Governs the rules and constraints for new member enrollment in the frequent flyer program."))
+    (:required [:air-ffp-frequent-flyer/entityId :air-ffp-frequent-flyer/memberNumber :air-ffp-frequent-flyer/givenName :air-ffp-frequent-flyer/familyName :air-ffp-frequent-flyer/enrollmentDate :air-ffp-frequent-flyer/currentTier :air-ffp-frequent-flyer/isEligibleForUpgrade])
+    (:invariant "A MemberEnrollment must have a unique memberNumber and enrollmentDate must precede any associated MilesAccrual.")
+    (:meaning "governed-entity"))
 
   (class :air-ffp-frequent-flyer/MilesAccrual
     (:extends [:kotoba/Resource])
-    (:implements [:air-ffp-frequent-flyer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-ffp-frequent-flyer/entityId)
-    (:required [:air-ffp-frequent-flyer/entityId :air-ffp-frequent-flyer/memberNumber :air-ffp-frequent-flyer/milesAmount :air-ffp-frequent-flyer/accrualDate :air-ffp-frequent-flyer/accrualType :air-ffp-frequent-flyer/flightNumber :air-ffp-frequent-flyer/routeCode])
-    (:invariant "Miles accrued must be non-negative and cannot exceed the maximum accrual cap defined for the member's current tier.")
-    (:meaning "Defines the business rules for how miles are calculated and credited based on fare class, route, and partner agreements."))
+    (:required [:air-ffp-frequent-flyer/entityId :air-ffp-frequent-flyer/memberEntityId :air-ffp-frequent-flyer/flightNumber :air-ffp-frequent-flyer/routeOrigin :air-ffp-frequent-flyer/routeDestination :air-ffp-frequent-flyer/milesEarned :air-ffp-frequent-flyer/accrualDate])
+    (:invariant "milesEarned must be a positive integer and accrualDate must fall within the member's active enrollment period.")
+    (:meaning "event-record"))
 
   (class :air-ffp-frequent-flyer/TierStatus
     (:extends [:kotoba/Resource])
-    (:implements [:air-ffp-frequent-flyer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-ffp-frequent-flyer/entityId)
-    (:required [:air-ffp-frequent-flyer/entityId :air-ffp-frequent-flyer/memberNumber :air-ffp-frequent-flyer/currentTier :air-ffp-frequent-flyer/qualifyingMiles :air-ffp-frequent-flyer/tierExpirationDate :air-ffp-frequent-flyer/nextTierUpgrade :air-ffp-frequent-flyer/isUpgradeEligible])
-    (:invariant "Tier status must always reflect the most recent qualification year data; expired tiers must be downgraded before any new accrual is applied.")
-    (:meaning "Evaluates whether a member meets the qualifying miles and flight requirements for tier upgrade or downgrade."))
+    (:required [:air-ffp-frequent-flyer/entityId :air-ffp-frequent-flyer/memberEntityId :air-ffp-frequent-flyer/qualifyingMiles :air-ffp-frequent-flyer/qualifyingFlights :air-ffp-frequent-flyer/tierYearStart :air-ffp-frequent-flyer/tierYearEnd :air-ffp-frequent-flyer/isDowngradePending])
+    (:invariant "qualifyingMiles must be non-negative and tierYearStart must be before tierYearEnd.")
+    (:meaning "qualification-snapshot"))
 
   (class :air-ffp-frequent-flyer/RewardRedemption
     (:extends [:kotoba/Resource])
-    (:implements [:air-ffp-frequent-flyer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-ffp-frequent-flyer/entityId)
-    (:required [:air-ffp-frequent-flyer/entityId :air-ffp-frequent-flyer/memberNumber :air-ffp-frequent-flyer/milesSpent :air-ffp-frequent-flyer/redemptionDate :air-ffp-frequent-flyer/rewardType :air-ffp-frequent-flyer/redemptionStatus :air-ffp-frequent-flyer/confirmationCode])
-    (:invariant "A redemption cannot be processed if milesSpent exceeds the member's available balance or if the reward type is not in the member's eligible")
-    (:meaning "Validates whether a member has sufficient miles and the reward is available before processing a redemption."))
+    (:required [:air-ffp-frequent-flyer/entityId :air-ffp-frequent-flyer/memberEntityId :air-ffp-frequent-flyer/rewardType :air-ffp-frequent-flyer/milesSpent :air-ffp-frequent-flyer/redemptionDate :air-ffp-frequent-flyer/isConfirmed])
+    (:invariant "milesSpent must not exceed the member's available balance at redemptionDate.")
+    (:meaning "governed-transaction"))
 
   (class :air-ffp-frequent-flyer/MilesTransfer
     (:extends [:kotoba/Resource])
-    (:implements [:air-ffp-frequent-flyer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-ffp-frequent-flyer/entityId)
-    (:required [:air-ffp-frequent-flyer/entityId :air-ffp-frequent-flyer/sourceMemberNumber :air-ffp-frequent-flyer/targetMemberNumber :air-ffp-frequent-flyer/milesAmount :air-ffp-frequent-flyer/transferDate :air-ffp-frequent-flyer/transferFee :air-ffp-frequent-flyer/isCompleted])
-    (:invariant "Miles transfers must not exceed the annual transfer limit per member and must include the applicable transfer fee before execution.")
-    (:meaning "Controls and authorizes miles transfers between members and partner programs, enforcing limits and fees."))
+    (:required [:air-ffp-frequent-flyer/entityId :air-ffp-frequent-flyer/sourceMemberEntityId :air-ffp-frequent-flyer/targetMemberEntityId :air-ffp-frequent-flyer/milesTransferred :air-ffp-frequent-flyer/transferDate :air-ffp-frequent-flyer/isReversible])
+    (:invariant "sourceMemberEntityId must differ from targetMemberEntityId and milesTransferred must be positive.")
+    (:meaning "governed-transaction"))
 
   (class :air-ffp-frequent-flyer/PurchaseProcessing
     (:extends [:kotoba/Resource])
-    (:implements [:air-ffp-frequent-flyer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-ffp-frequent-flyer/entityId)
-    (:required [:air-ffp-frequent-flyer/entityId :air-ffp-frequent-flyer/memberNumber :air-ffp-frequent-flyer/fareAmount :air-ffp-frequent-flyer/purchaseDate :air-ffp-frequent-flyer/bookingReference :air-ffp-frequent-flyer/isRefundable :air-ffp-frequent-flyer/paymentMethod])
-    (:invariant "Every purchase processing record must be linked to exactly one miles accrual; orphaned purchases without accrual must be flagged for reconci")
-    (:meaning "Maps fare purchase events to the appropriate miles accrual and tier qualification update pipeline."))
+    (:required [:air-ffp-frequent-flyer/entityId :air-ffp-frequent-flyer/memberEntityId :air-ffp-frequent-flyer/fareAmount :air-ffp-frequent-flyer/currencyCode :air-ffp-frequent-flyer/purchaseDate :air-ffp-frequent-flyer/isRefundable])
+    (:invariant "fareAmount must be non-negative and currencyCode must be a valid ISO 4217 code.")
+    (:meaning "governed-transaction"))
+
+  (relation :air-ffp-frequent-flyer/memberHasAccruals
+    (:from :air-ffp-frequent-flyer/MemberEnrollment)
+    (:to :air-ffp-frequent-flyer/MilesAccrual)
+    (:foreign-key :air-ffp-frequent-flyer/entityId))
 
   (relation :air-ffp-frequent-flyer/memberHasTierStatus
     (:from :air-ffp-frequent-flyer/MemberEnrollment)
     (:to :air-ffp-frequent-flyer/TierStatus)
-    (:foreign-key :air-ffp-frequent-flyer/entityId))
-
-  (relation :air-ffp-frequent-flyer/memberHasMilesAccruals
-    (:from :air-ffp-frequent-flyer/MemberEnrollment)
-    (:to :air-ffp-frequent-flyer/MilesAccrual)
     (:foreign-key :air-ffp-frequent-flyer/entityId))
 
   (relation :air-ffp-frequent-flyer/memberHasRedemptions
@@ -73,45 +81,57 @@
     (:to :air-ffp-frequent-flyer/RewardRedemption)
     (:foreign-key :air-ffp-frequent-flyer/entityId))
 
-  (relation :air-ffp-frequent-flyer/memberInitiatesTransfer
+  (relation :air-ffp-frequent-flyer/memberHasTransfers
     (:from :air-ffp-frequent-flyer/MemberEnrollment)
     (:to :air-ffp-frequent-flyer/MilesTransfer)
     (:foreign-key :air-ffp-frequent-flyer/entityId))
 
-  (relation :air-ffp-frequent-flyer/purchaseTriggersAccrual
-    (:from :air-ffp-frequent-flyer/PurchaseProcessing)
-    (:to :air-ffp-frequent-flyer/MilesAccrual)
+  (relation :air-ffp-frequent-flyer/memberHasPurchases
+    (:from :air-ffp-frequent-flyer/MemberEnrollment)
+    (:to :air-ffp-frequent-flyer/PurchaseProcessing)
     (:foreign-key :air-ffp-frequent-flyer/entityId))
+
+  (cross-relation :air-ffp-frequent-flyer/airFfpFrequentFlyerToRepositoryAnchor
+    (:from :air-ffp-frequent-flyer/MemberEnrollment)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :air-ffp-frequent-flyer/repositoryAnchorId))
+
+  (cross-relation :air-ffp-frequent-flyer/airFfpFrequentFlyerToCanonicalParent
+    (:from :air-ffp-frequent-flyer/MemberEnrollment)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :air-ffp-frequent-flyer/canonicalTargetId))
 
   (action :air-ffp-frequent-flyer/register-new-member
     (:target :air-ffp-frequent-flyer/MemberEnrollment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new frequent flyer program member enrollment record and assigns an initial tier."))
+    (:meaning "Creates a new frequent flyer member enrollment record with initial tier set to Bronze."))
 
   (action :air-ffp-frequent-flyer/accrue-miles-to-member
     (:target :air-ffp-frequent-flyer/MilesAccrual)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records a miles accrual transaction for a member based on flight or partner activity."))
+    (:meaning "Records a miles accrual event linked to a member's flight activity."))
 
   (action :air-ffp-frequent-flyer/update-tier-qualification
     (:target :air-ffp-frequent-flyer/TierStatus)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Recalculates a member's tier qualification metrics and updates upgrade eligibility."))
+    (:meaning "Recalculates a member's tier qualification based on accumulated miles and flights."))
 
   (action :air-ffp-frequent-flyer/process-reward-redemption
     (:target :air-ffp-frequent-flyer/RewardRedemption)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Deducts miles from a member's balance and processes a reward redemption request."))
+    (:meaning "Deducts miles from a member's balance and confirms a reward redemption."))
 
   (action :air-ffp-frequent-flyer/execute-miles-transfer
     (:target :air-ffp-frequent-flyer/MilesTransfer)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates or completes a miles transfer between members or to a partner program."))
+    (:meaning "Transfers miles between two member accounts or to an external partner program."))
 
   (action :air-ffp-frequent-flyer/record-fare-purchase
     (:target :air-ffp-frequent-flyer/PurchaseProcessing)

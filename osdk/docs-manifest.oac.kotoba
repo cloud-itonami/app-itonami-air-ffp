@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-air-ffp
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.airffpfrequentflyer.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-air-ffp")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 2105)
+    (:md/sha256 "073c19703f0e740a6631a91e003689f87f3edd87afb9aea8acecdcbb9d4ac459"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 16156)
+    (:md/sha256 "b92094dcb2ae5c73f9949cf9e2fd15bfba9370ddeec4fcf3d1661b48ff1783e5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 18061)
+    (:md/sha256 "cde96b7db15e1dc6698a73c083a1abf6048aec1eaaadb466415ea456990eb5ba"))
+
+)
