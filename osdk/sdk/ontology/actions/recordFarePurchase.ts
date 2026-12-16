@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordFarePurchase {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bookingReference: {
-      displayName: 'BookingReference';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -22,6 +22,12 @@ export namespace recordFarePurchase {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    currencyCode: {
+      displayName: 'CurrencyCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,14 +65,14 @@ export namespace recordFarePurchase {
       nullable: true;
       type: 'boolean';
     };
-    memberNumber: {
-      displayName: 'MemberNumber';
+    memberEntityId: {
+      displayName: 'MemberEntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    paymentMethod: {
-      displayName: 'PaymentMethod';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -74,8 +80,14 @@ export namespace recordFarePurchase {
     purchaseDate: {
       displayName: 'PurchaseDate';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -95,9 +107,11 @@ export namespace recordFarePurchase {
    * Logs a fare purchase event that triggers downstream miles accrual and tier updates.
    */
   export interface Params {
-    readonly bookingReference?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly currencyCode: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,11 +125,13 @@ export namespace recordFarePurchase {
 
     readonly isRefundable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly memberNumber: ActionParam.PrimitiveType<'string'>;
+    readonly memberEntityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly paymentMethod?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly purchaseDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly purchaseDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -146,17 +162,19 @@ export namespace recordFarePurchase {
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [bookingReference]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} currencyCode
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"double">} fareAmount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isRefundable]
- * @param {ActionParam.PrimitiveType<"string">} memberNumber
- * @param {ActionParam.PrimitiveType<"string">} [paymentMethod]
- * @param {ActionParam.PrimitiveType<"timestamp">} purchaseDate
+ * @param {ActionParam.PrimitiveType<"string">} memberEntityId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [purchaseDate]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */

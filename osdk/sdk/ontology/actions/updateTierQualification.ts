@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateTierQualification {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    currentTier: {
-      displayName: 'CurrentTier';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,23 +47,29 @@ export namespace updateTierQualification {
       nullable: false;
       type: 'string';
     };
-    isUpgradeEligible: {
-      displayName: 'IsUpgradeEligible';
+    isDowngradePending: {
+      displayName: 'IsDowngradePending';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    memberNumber: {
-      displayName: 'MemberNumber';
+    memberEntityId: {
+      displayName: 'MemberEntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    nextTierUpgrade: {
-      displayName: 'NextTierUpgrade';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    qualifyingFlights: {
+      displayName: 'QualifyingFlights';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     qualifyingMiles: {
       displayName: 'QualifyingMiles';
@@ -71,8 +77,20 @@ export namespace updateTierQualification {
       nullable: false;
       type: 'integer';
     };
-    tierExpirationDate: {
-      displayName: 'TierExpirationDate';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    tierYearEnd: {
+      displayName: 'TierYearEnd';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    tierYearStart: {
+      displayName: 'TierYearStart';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -92,12 +110,12 @@ export namespace updateTierQualification {
   };
 
   /**
-   * Recalculates a member's tier qualification metrics and updates upgrade eligibility.
+   * Recalculates a member's tier qualification based on accumulated miles and flights.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly currentTier: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +125,21 @@ export namespace updateTierQualification {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isUpgradeEligible?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDowngradePending?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly memberNumber: ActionParam.PrimitiveType<'string'>;
+    readonly memberEntityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly nextTierUpgrade?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly qualifyingFlights: ActionParam.PrimitiveType<'integer'>;
 
     readonly qualifyingMiles: ActionParam.PrimitiveType<'integer'>;
 
-    readonly tierExpirationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly tierYearEnd?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly tierYearStart?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace updateTierQualification {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recalculates a member's tier qualification metrics and updates upgrade eligibility.
+     * Recalculates a member's tier qualification based on accumulated miles and flights.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateTierQualification.Params,
@@ -140,30 +164,33 @@ export namespace updateTierQualification {
 }
 
 /**
- * Recalculates a member's tier qualification metrics and updates upgrade eligibility.
+ * Recalculates a member's tier qualification based on accumulated miles and flights.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} currentTier
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isUpgradeEligible]
- * @param {ActionParam.PrimitiveType<"string">} memberNumber
- * @param {ActionParam.PrimitiveType<"string">} [nextTierUpgrade]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDowngradePending]
+ * @param {ActionParam.PrimitiveType<"string">} memberEntityId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} qualifyingFlights
  * @param {ActionParam.PrimitiveType<"integer">} qualifyingMiles
- * @param {ActionParam.PrimitiveType<"timestamp">} [tierExpirationDate]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [tierYearEnd]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [tierYearStart]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface updateTierQualification extends ActionDefinition<updateTierQualification.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateTierQualification';
-    description: "Recalculates a member's tier qualification metrics and updates upgrade eligibility.";
+    description: "Recalculates a member's tier qualification based on accumulated miles and flights.";
     displayName: 'Update Tier Qualification';
     modifiedEntities: {
       TierStatus: {

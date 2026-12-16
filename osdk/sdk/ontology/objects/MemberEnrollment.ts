@@ -1,10 +1,13 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TierStatus } from './TierStatus.js';
 import type { MilesAccrual } from './MilesAccrual.js';
+import type { TierStatus } from './TierStatus.js';
 import type { RewardRedemption } from './RewardRedemption.js';
 import type { MilesTransfer } from './MilesTransfer.js';
+import type { PurchaseProcessing } from './PurchaseProcessing.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,33 +23,52 @@ import type {
 
 export namespace MemberEnrollment {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'currentTier'
     | 'egressPermitted'
     | 'enrollmentDate'
-    | 'enrollmentSource'
     | 'entityId'
     | 'executionMode'
+    | 'familyName'
+    | 'givenName'
     | 'governanceStatus'
-    | 'initialTier'
-    | 'isActive'
+    | 'isEligibleForUpgrade'
     | 'memberNumber'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly milesAccruals: MilesAccrual.ObjectSet;
-    readonly milesTransfers: MilesTransfer.ObjectSet;
-    readonly rewardRedemptions: RewardRedemption.ObjectSet;
-    readonly tierStatuses: TierStatus.ObjectSet;
+    readonly accrualRecords: MilesAccrual.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly purchaseRecords: PurchaseProcessing.ObjectSet;
+    readonly redemptionRecords: RewardRedemption.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly tierStatusRecords: TierStatus.ObjectSet;
+    readonly transferRecords: MilesTransfer.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CurrentTier'
+     */
+    readonly currentTier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +84,6 @@ export namespace MemberEnrollment {
     /**
      *   property status: active
      *
-     *   display name: 'EnrollmentSource'
-     */
-    readonly enrollmentSource: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
@@ -80,27 +96,45 @@ export namespace MemberEnrollment {
     /**
      *   property status: active
      *
+     *   display name: 'FamilyName'
+     */
+    readonly familyName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GivenName'
+     */
+    readonly givenName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InitialTier'
+     *   display name: 'IsEligibleForUpgrade'
      */
-    readonly initialTier: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isEligibleForUpgrade: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'MemberNumber'
      */
     readonly memberNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +177,7 @@ export interface MemberEnrollment extends $ObjectTypeDefinition {
     strictProps: MemberEnrollment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MemberEnrollment';
-    description: 'A record of a new frequent flyer program member registration, including personal details and initial tier assignment.';
+    description: 'A registered frequent flyer program member record with tier and personal details.';
     displayName: 'Member Enrollment';
     icon: {
       type: 'blueprint';
@@ -152,16 +186,19 @@ export interface MemberEnrollment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      milesAccruals: $ObjectMetadata.Link<MilesAccrual, true>;
-      milesTransfers: $ObjectMetadata.Link<MilesTransfer, true>;
-      rewardRedemptions: $ObjectMetadata.Link<RewardRedemption, true>;
-      tierStatuses: $ObjectMetadata.Link<TierStatus, true>;
+      accrualRecords: $ObjectMetadata.Link<MilesAccrual, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      purchaseRecords: $ObjectMetadata.Link<PurchaseProcessing, true>;
+      redemptionRecords: $ObjectMetadata.Link<RewardRedemption, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      tierStatusRecords: $ObjectMetadata.Link<TierStatus, true>;
+      transferRecords: $ObjectMetadata.Link<MilesTransfer, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,9 +207,21 @@ export interface MemberEnrollment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CurrentTier'
+       */
+      currentTier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +237,6 @@ export interface MemberEnrollment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnrollmentSource'
-       */
-      enrollmentSource: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -206,27 +249,45 @@ export interface MemberEnrollment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FamilyName'
+       */
+      familyName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GivenName'
+       */
+      givenName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InitialTier'
+       *   display name: 'IsEligibleForUpgrade'
        */
-      initialTier: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEligibleForUpgrade: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'MemberNumber'
        */
       memberNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

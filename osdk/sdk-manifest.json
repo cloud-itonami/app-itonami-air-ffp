@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-air-ffp-v1",
   "ontologyApiName": "cloudItonamiAppItonamiAirFfp",
-  "ontologySha256": "053e3224c08b992d9eb5b6f87b23f8fb9f7b92f7fa7fa7b03a5a2e1c75b5f161",
-  "ontologyMetadataSha256": "41aef2d504b3c4ba6156264eef61b262eddb56db6a4d693f63cf5411caf9dc4d",
-  "sdkTreeSha256": "7da1c7721d2766995c1a71e36f9915b2d76c5e3c57107c7fc138dfca97e01495",
-  "fileCount": 20,
+  "ontologySha256": "e425136141aa49f7d967201ebe84f23bffb1bfef208391b72f10aa9444a0bb3e",
+  "ontologyMetadataSha256": "d2f73df052915d027c5bb7f3eb5f18f3f678698132c78adc511c3b6d6369b7b5",
+  "sdkTreeSha256": "0822b10692c6b6fa60f841614dd32cc4dc34bc5da5a00f13b300c0cf1bd86c47",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "d1ce85516070aab10fa2d4ce0536c53b0eed2cdb71afc81df6a2d9cbfaf71bdd"
+      "sha256": "fdd6da8de3d7eb577076ab2cc3333b5bd9c8d9d1894acff2f1dd0d517fe56d89"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/accrueMilesToMember.ts",
-      "sha256": "c3433a03876b3dbae50c7dfd8817126348c287ad042d064b11886f549c8a224a"
+      "sha256": "d57831c22a97a8003a2ad8fe2d91f0e8107e2e606e15b4cca543f6a0fbd460af"
     },
     {
       "path": "sdk/ontology/actions/executeMilesTransfer.ts",
-      "sha256": "2dd25469072d858a1fd718d7b8068e644f5b92c9d1b5135d08d4783b7bcc9d98"
+      "sha256": "4c7f9a70d857bf8aae30835dbcad24f1217fd4231d6dca059bf5ac900a836079"
     },
     {
       "path": "sdk/ontology/actions/processRewardRedemption.ts",
-      "sha256": "888536d80aed9f288eb9d8e30206e12dcc76aaf953dfa33da8fbcd6dfd78fe1e"
+      "sha256": "7d1e3afed888f032aee2c3a493e60f97f72b24c08d284133b2bb95478e19bc36"
     },
     {
       "path": "sdk/ontology/actions/recordFarePurchase.ts",
-      "sha256": "a4b5a434f356aad882bb92352bec7180bff2adf58d41e01a95c95a505c8f4f92"
+      "sha256": "234f0b82926f63dda52a8b8407cf2d7a35c0ddd648bdad97864580ab4e20ef6b"
     },
     {
       "path": "sdk/ontology/actions/registerNewMember.ts",
-      "sha256": "1602a9209fe2696c71ebecff4fd2f207e47c011c4de984cf0e55e751bbd46c13"
+      "sha256": "6a1d43a12f0c52248e460a6a329aac7468c56b017b02d86a5404c55c3b25b181"
     },
     {
       "path": "sdk/ontology/actions/updateTierQualification.ts",
-      "sha256": "60be56f799f9280865107cc7962d13b0eb2ed08373319c122a47cd8240f5c10e"
+      "sha256": "b02503b6fc4406d1cb893f0423e50d783f0a060dc175d9235d6794b188614ad7"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "9c55254d7b388b3e79cdf810e5159029bb7eab8f145ba881e2328e3dbec4c592"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "a37426e3a671502751e1ea130ef2db20e60e5d4d17791f277dd81d8a8bd7ea09"
+      "sha256": "0e03cdf8fc0ae010098d99b0645aea93a06bbe654da20db6806466e59e064c45"
     },
     {
       "path": "sdk/ontology/objects/MemberEnrollment.ts",
-      "sha256": "40e87a05688c5b2a4a49c93ea1d8dfe93d55ff55f55d5b0f84129480232dd1b1"
+      "sha256": "7ec466038b3909ffc9beae3532bdcda2f05ff42808a7c2dec981871ca028b266"
     },
     {
       "path": "sdk/ontology/objects/MilesAccrual.ts",
-      "sha256": "c2eb9f3c60766f0a72ac62c1f952470c3c98744adf7f25baba655b500cc30346"
+      "sha256": "6167176dc6eb62611492c49518197fb922528033192d668e7cccdeb8b931603b"
     },
     {
       "path": "sdk/ontology/objects/MilesTransfer.ts",
-      "sha256": "d8d26d8c3d5cd7d699aa058058b57fc59522a218f9c2cc49afdb2c8e6b846c8f"
+      "sha256": "00dd92b80cdb2a84883688093d32da9153ca7162a0522aa22a68a34e636a5252"
     },
     {
       "path": "sdk/ontology/objects/PurchaseProcessing.ts",
-      "sha256": "b70ad17e7d21c345c15a87e6cbc86a8639ebb178b8de176cbca8d9e99b61297e"
+      "sha256": "75af13ebbd48d932f9edabe54576b3208dfdaead9f4cf6175339b5a439d50806"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "40469b542f58bf5d927928bee95395787fe546c6431599656ecb3974e410905a"
     },
     {
       "path": "sdk/ontology/objects/RewardRedemption.ts",
-      "sha256": "db57ee7be825feab94d3d1d36f2f5e25b4dd6522c02e11ae0e3ef0f7df6e51c7"
+      "sha256": "612d4f9e68cd695aece83c7c5c988e466982d2f000352dd1662e28826bf23bbf"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "c2a032c27d36d16a8b8368b42b30799b526ba99820e7697802e799201d66732b"
     },
     {
       "path": "sdk/ontology/objects/TierStatus.ts",
-      "sha256": "9a3d9669c1fe05ddddea8ec658d12f648d4278d8216cc93032b4175b6820200f"
+      "sha256": "0693a8f718d5fe2ca39b84008160f2ff1148fbad57fd37e39d096053966fbcc7"
     },
     {
       "path": "sdk/ontology/queries.ts",

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MilesAccrual } from './MilesAccrual.js';
+import type { MemberEnrollment } from './MemberEnrollment.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +17,45 @@ import type {
 
 export namespace PurchaseProcessing {
   export type PropertyKeys =
-    | 'bookingReference'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'currencyCode'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'fareAmount'
     | 'governanceStatus'
     | 'isRefundable'
-    | 'memberNumber'
-    | 'paymentMethod'
+    | 'memberEntityId'
+    | 'ontologyVerificationState'
     | 'purchaseDate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly milesAccruals: MilesAccrual.ObjectSet;
+    readonly memberRecord: $SingleLinkAccessor<MemberEnrollment>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BookingReference'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bookingReference: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CurrencyCode'
+     */
+    readonly currencyCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +95,27 @@ export namespace PurchaseProcessing {
     /**
      *   property status: active
      *
-     *   display name: 'MemberNumber'
+     *   display name: 'MemberEntityId'
      */
-    readonly memberNumber: $PropType['string'] | undefined;
+    readonly memberEntityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PaymentMethod'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly paymentMethod: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PurchaseDate'
      */
     readonly purchaseDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -153,13 +167,13 @@ export interface PurchaseProcessing extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      milesAccruals: $ObjectMetadata.Link<MilesAccrual, true>;
+      memberRecord: $ObjectMetadata.Link<MemberEnrollment, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +182,21 @@ export interface PurchaseProcessing extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BookingReference'
+       *   display name: 'CanonicalTargetId'
        */
-      bookingReference: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CurrencyCode'
+       */
+      currencyCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +236,27 @@ export interface PurchaseProcessing extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MemberNumber'
+       *   display name: 'MemberEntityId'
        */
-      memberNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      memberEntityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PaymentMethod'
+       *   display name: 'OntologyVerificationState'
        */
-      paymentMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PurchaseDate'
        */
       purchaseDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

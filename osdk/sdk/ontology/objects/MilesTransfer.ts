@@ -17,25 +17,33 @@ import type {
 
 export namespace MilesTransfer {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompleted'
-    | 'milesAmount'
-    | 'sourceMemberNumber'
-    | 'targetMemberNumber'
+    | 'isReversible'
+    | 'milesTransferred'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceMemberEntityId'
+    | 'targetMemberEntityId'
     | 'transferDate'
-    | 'transferFee'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly enrollmentRecord: $SingleLinkAccessor<MemberEnrollment>;
+    readonly memberRecord: $SingleLinkAccessor<MemberEnrollment>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +77,45 @@ export namespace MilesTransfer {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'IsReversible'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly isReversible: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MilesAmount'
+     *   display name: 'MilesTransferred'
      */
-    readonly milesAmount: $PropType['integer'] | undefined;
+    readonly milesTransferred: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceMemberNumber'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceMemberNumber: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetMemberNumber'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetMemberNumber: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceMemberEntityId'
+     */
+    readonly sourceMemberEntityId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetMemberEntityId'
+     */
+    readonly targetMemberEntityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'TransferDate'
      */
     readonly transferDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TransferFee'
-     */
-    readonly transferFee: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface MilesTransfer extends $ObjectTypeDefinition {
     strictProps: MilesTransfer.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MilesTransfer';
-    description: 'A record of miles transferred between members or to partner programs.';
+    description: 'A record of miles transferred between member accounts or to a partner program.';
     displayName: 'Miles Transfer';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,24 @@ export interface MilesTransfer extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enrollmentRecord: $ObjectMetadata.Link<MemberEnrollment, false>;
+      memberRecord: $ObjectMetadata.Link<MemberEnrollment, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +218,45 @@ export interface MilesTransfer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'IsReversible'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isReversible: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MilesAmount'
+       *   display name: 'MilesTransferred'
        */
-      milesAmount: $PropertyDef<'integer', 'nullable', 'single'>;
+      milesTransferred: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceMemberNumber'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceMemberNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetMemberNumber'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetMemberNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceMemberEntityId'
+       */
+      sourceMemberEntityId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetMemberEntityId'
+       */
+      targetMemberEntityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'TransferDate'
        */
       transferDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TransferFee'
-       */
-      transferFee: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

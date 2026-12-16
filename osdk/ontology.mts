@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-air-ffp under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,25 @@ export const objMemberEnrollment = defineObject({
   apiName: "MemberEnrollment",
   displayName: "Member Enrollment",
   pluralDisplayName: "Member Enrollments",
-  description: "A record of a new frequent flyer program member registration, including personal details and initial tier assignment.",
+  description: "A registered frequent flyer program member record with tier and personal details.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     memberNumber: str(),
+    givenName: str(),
+    familyName: str(),
     enrollmentDate: ts(),
-    initialTier: str(),
-    enrollmentSource: str(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    currentTier: str(),
+    isEligibleForUpgrade: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,22 +156,25 @@ export const objMilesAccrual = defineObject({
   apiName: "MilesAccrual",
   displayName: "Miles Accrual",
   pluralDisplayName: "Miles Accruals",
-  description: "A record of miles earned by a member through flights, partner activity, or promotional events.",
+  description: "A record of miles earned by a member from a qualifying flight or partner activity.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    memberNumber: str(),
-    milesAmount: int(),
-    accrualDate: ts(),
-    accrualType: str(),
+    memberEntityId: str(),
     flightNumber: str(),
-    routeCode: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    routeOrigin: str(),
+    routeDestination: str(),
+    milesEarned: int(),
+    accrualDate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,22 +184,25 @@ export const objTierStatus = defineObject({
   apiName: "TierStatus",
   displayName: "Tier Status",
   pluralDisplayName: "Tier Statuses",
-  description: "Current loyalty tier status for a member, including qualification metrics and expiration tracking.",
+  description: "A snapshot of a member's tier qualification progress and benefits.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    memberNumber: str(),
-    currentTier: str(),
+    memberEntityId: str(),
     qualifyingMiles: int(),
-    tierExpirationDate: ts(),
-    nextTierUpgrade: str(),
-    isUpgradeEligible: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    qualifyingFlights: int(),
+    tierYearStart: ts(),
+    tierYearEnd: ts(),
+    isDowngradePending: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,22 +212,24 @@ export const objRewardRedemption = defineObject({
   apiName: "RewardRedemption",
   displayName: "Reward Redemption",
   pluralDisplayName: "Reward Redemptions",
-  description: "A record of a member redeeming miles for a reward such as a free flight, upgrade, or partner benefit.",
+  description: "A record of a member redeeming miles for a reward such as a free flight or upgrade.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    memberNumber: str(),
+    memberEntityId: str(),
+    rewardType: str(),
     milesSpent: int(),
     redemptionDate: ts(),
-    rewardType: str(),
-    redemptionStatus: str(),
-    confirmationCode: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isConfirmed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -183,22 +239,24 @@ export const objMilesTransfer = defineObject({
   apiName: "MilesTransfer",
   displayName: "Miles Transfer",
   pluralDisplayName: "Miles Transfers",
-  description: "A record of miles transferred between members or to partner programs.",
+  description: "A record of miles transferred between member accounts or to a partner program.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sourceMemberNumber: str(),
-    targetMemberNumber: str(),
-    milesAmount: int(),
+    sourceMemberEntityId: str(),
+    targetMemberEntityId: str(),
+    milesTransferred: int(),
     transferDate: ts(),
-    transferFee: dbl(),
-    isCompleted: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isReversible: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -214,19 +272,44 @@ export const objPurchaseProcessing = defineObject({
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    memberNumber: str(),
+    memberEntityId: str(),
     fareAmount: dbl(),
+    currencyCode: str(),
     purchaseDate: ts(),
-    bookingReference: str(),
     isRefundable: bool(),
-    paymentMethod: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
+});
+
+export const linkMemberHasAccruals = defineLink({
+  apiName: "memberHasAccruals",
+  one: {
+    object: objMemberEnrollment,
+    metadata: {
+      apiName: "accrualRecords",
+      displayName: "accrualRecords",
+      pluralDisplayName: "accrualRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMilesAccrual,
+    metadata: {
+      apiName: "memberRecord",
+      displayName: "memberRecord",
+      pluralDisplayName: "memberRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkMemberHasTierStatus = defineLink({
@@ -234,41 +317,18 @@ export const linkMemberHasTierStatus = defineLink({
   one: {
     object: objMemberEnrollment,
     metadata: {
-      apiName: "tierStatuses",
-      displayName: "tierStatuses",
-      pluralDisplayName: "tierStatuses",
+      apiName: "tierStatusRecords",
+      displayName: "tierStatusRecords",
+      pluralDisplayName: "tierStatusRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objTierStatus,
     metadata: {
-      apiName: "enrollmentRecord",
-      displayName: "enrollmentRecord",
-      pluralDisplayName: "enrollmentRecord",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkMemberHasMilesAccruals = defineLink({
-  apiName: "memberHasMilesAccruals",
-  one: {
-    object: objMemberEnrollment,
-    metadata: {
-      apiName: "milesAccruals",
-      displayName: "milesAccruals",
-      pluralDisplayName: "milesAccruals",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objMilesAccrual,
-    metadata: {
-      apiName: "enrollmentRecord",
-      displayName: "enrollmentRecord",
-      pluralDisplayName: "enrollmentRecord",
+      apiName: "memberRecord",
+      displayName: "memberRecord",
+      pluralDisplayName: "memberRecord",
       visibility: "NORMAL",
     },
   },
@@ -280,81 +340,127 @@ export const linkMemberHasRedemptions = defineLink({
   one: {
     object: objMemberEnrollment,
     metadata: {
-      apiName: "rewardRedemptions",
-      displayName: "rewardRedemptions",
-      pluralDisplayName: "rewardRedemptions",
+      apiName: "redemptionRecords",
+      displayName: "redemptionRecords",
+      pluralDisplayName: "redemptionRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objRewardRedemption,
     metadata: {
-      apiName: "enrollmentRecord",
-      displayName: "enrollmentRecord",
-      pluralDisplayName: "enrollmentRecord",
+      apiName: "memberRecord",
+      displayName: "memberRecord",
+      pluralDisplayName: "memberRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMemberInitiatesTransfer = defineLink({
-  apiName: "memberInitiatesTransfer",
+export const linkMemberHasTransfers = defineLink({
+  apiName: "memberHasTransfers",
   one: {
     object: objMemberEnrollment,
     metadata: {
-      apiName: "milesTransfers",
-      displayName: "milesTransfers",
-      pluralDisplayName: "milesTransfers",
+      apiName: "transferRecords",
+      displayName: "transferRecords",
+      pluralDisplayName: "transferRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objMilesTransfer,
     metadata: {
-      apiName: "enrollmentRecord",
-      displayName: "enrollmentRecord",
-      pluralDisplayName: "enrollmentRecord",
+      apiName: "memberRecord",
+      displayName: "memberRecord",
+      pluralDisplayName: "memberRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPurchaseTriggersAccrual = defineLink({
-  apiName: "purchaseTriggersAccrual",
+export const linkMemberHasPurchases = defineLink({
+  apiName: "memberHasPurchases",
   one: {
-    object: objPurchaseProcessing,
+    object: objMemberEnrollment,
     metadata: {
-      apiName: "milesAccruals",
-      displayName: "milesAccruals",
-      pluralDisplayName: "milesAccruals",
+      apiName: "purchaseRecords",
+      displayName: "purchaseRecords",
+      pluralDisplayName: "purchaseRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMilesAccrual,
+    object: objPurchaseProcessing,
     metadata: {
-      apiName: "purchaseRecord",
-      displayName: "purchaseRecord",
-      pluralDisplayName: "purchaseRecord",
+      apiName: "memberRecord",
+      displayName: "memberRecord",
+      pluralDisplayName: "memberRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "airFfpFrequentFlyerToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "airFfpFrequentFlyerGovernedRecords",
+      displayName: "airFfpFrequentFlyerGovernedRecords",
+      pluralDisplayName: "airFfpFrequentFlyerGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMemberEnrollment,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "airFfpFrequentFlyerToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "airFfpFrequentFlyerDomainItems",
+      displayName: "airFfpFrequentFlyerDomainItems",
+      pluralDisplayName: "airFfpFrequentFlyerDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMemberEnrollment,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterNewMember = defineCreateObjectAction({
   objectType: objMemberEnrollment,
   apiName: "register-new-member",
   displayName: "Register New Member",
-  description: "Creates a new frequent flyer program member enrollment record and assigns an initial tier.",
+  description: "Creates a new frequent flyer member enrollment record with initial tier set to Bronze.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     memberNumber: reqStr(),
-    enrollmentDate: reqTs(),
-    initialTier: reqStr(),
+    givenName: reqStr(),
+    familyName: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -367,13 +473,13 @@ export const actionAccrueMilesToMember = defineCreateObjectAction({
   objectType: objMilesAccrual,
   apiName: "accrue-miles-to-member",
   displayName: "Accrue Miles to Member",
-  description: "Records a miles accrual transaction for a member based on flight or partner activity.",
+  description: "Records a miles accrual event linked to a member's flight activity.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    memberNumber: reqStr(),
-    milesAmount: reqInt(),
-    accrualDate: reqTs(),
+    memberEntityId: reqStr(),
+    flightNumber: reqStr(),
+    routeOrigin: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -386,13 +492,13 @@ export const actionUpdateTierQualification = defineCreateObjectAction({
   objectType: objTierStatus,
   apiName: "update-tier-qualification",
   displayName: "Update Tier Qualification",
-  description: "Recalculates a member's tier qualification metrics and updates upgrade eligibility.",
+  description: "Recalculates a member's tier qualification based on accumulated miles and flights.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    memberNumber: reqStr(),
-    currentTier: reqStr(),
+    memberEntityId: reqStr(),
     qualifyingMiles: reqInt(),
+    qualifyingFlights: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -405,13 +511,13 @@ export const actionProcessRewardRedemption = defineCreateObjectAction({
   objectType: objRewardRedemption,
   apiName: "process-reward-redemption",
   displayName: "Process Reward Redemption",
-  description: "Deducts miles from a member's balance and processes a reward redemption request.",
+  description: "Deducts miles from a member's balance and confirms a reward redemption.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    memberNumber: reqStr(),
+    memberEntityId: reqStr(),
+    rewardType: reqStr(),
     milesSpent: reqInt(),
-    redemptionDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -424,13 +530,13 @@ export const actionExecuteMilesTransfer = defineCreateObjectAction({
   objectType: objMilesTransfer,
   apiName: "execute-miles-transfer",
   displayName: "Execute Miles Transfer",
-  description: "Initiates or completes a miles transfer between members or to a partner program.",
+  description: "Transfers miles between two member accounts or to an external partner program.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sourceMemberNumber: reqStr(),
-    targetMemberNumber: reqStr(),
-    milesAmount: reqInt(),
+    sourceMemberEntityId: reqStr(),
+    targetMemberEntityId: reqStr(),
+    milesTransferred: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -447,9 +553,9 @@ export const actionRecordFarePurchase = defineCreateObjectAction({
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    memberNumber: reqStr(),
+    memberEntityId: reqStr(),
     fareAmount: reqDbl(),
-    purchaseDate: reqTs(),
+    currencyCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

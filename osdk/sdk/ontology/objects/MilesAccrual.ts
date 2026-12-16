@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MemberEnrollment } from './MemberEnrollment.js';
-import type { PurchaseProcessing } from './PurchaseProcessing.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,22 +18,24 @@ import type {
 export namespace MilesAccrual {
   export type PropertyKeys =
     | 'accrualDate'
-    | 'accrualType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'flightNumber'
     | 'governanceStatus'
-    | 'memberNumber'
-    | 'milesAmount'
-    | 'routeCode'
+    | 'memberEntityId'
+    | 'milesEarned'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'routeDestination'
+    | 'routeOrigin'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly enrollmentRecord: $SingleLinkAccessor<MemberEnrollment>;
-    readonly purchaseRecord: $SingleLinkAccessor<PurchaseProcessing>;
+    readonly memberRecord: $SingleLinkAccessor<MemberEnrollment>;
   }
 
   export interface Props {
@@ -47,9 +48,9 @@ export namespace MilesAccrual {
     /**
      *   property status: active
      *
-     *   display name: 'AccrualType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accrualType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,21 +90,39 @@ export namespace MilesAccrual {
     /**
      *   property status: active
      *
-     *   display name: 'MemberNumber'
+     *   display name: 'MemberEntityId'
      */
-    readonly memberNumber: $PropType['string'] | undefined;
+    readonly memberEntityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MilesAmount'
+     *   display name: 'MilesEarned'
      */
-    readonly milesAmount: $PropType['integer'] | undefined;
+    readonly milesEarned: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly routeCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RouteDestination'
+     */
+    readonly routeDestination: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RouteOrigin'
+     */
+    readonly routeOrigin: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +165,7 @@ export interface MilesAccrual extends $ObjectTypeDefinition {
     strictProps: MilesAccrual.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MilesAccrual';
-    description: 'A record of miles earned by a member through flights, partner activity, or promotional events.';
+    description: 'A record of miles earned by a member from a qualifying flight or partner activity.';
     displayName: 'Miles Accrual';
     icon: {
       type: 'blueprint';
@@ -155,14 +174,13 @@ export interface MilesAccrual extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enrollmentRecord: $ObjectMetadata.Link<MemberEnrollment, false>;
-      purchaseRecord: $ObjectMetadata.Link<PurchaseProcessing, false>;
+      memberRecord: $ObjectMetadata.Link<MemberEnrollment, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -177,9 +195,9 @@ export interface MilesAccrual extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AccrualType'
+       *   display name: 'CanonicalTargetId'
        */
-      accrualType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +237,39 @@ export interface MilesAccrual extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MemberNumber'
+       *   display name: 'MemberEntityId'
        */
-      memberNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      memberEntityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MilesAmount'
+       *   display name: 'MilesEarned'
        */
-      milesAmount: $PropertyDef<'integer', 'nullable', 'single'>;
+      milesEarned: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteCode'
+       *   display name: 'OntologyVerificationState'
        */
-      routeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RouteDestination'
+       */
+      routeDestination: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RouteOrigin'
+       */
+      routeOrigin: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
